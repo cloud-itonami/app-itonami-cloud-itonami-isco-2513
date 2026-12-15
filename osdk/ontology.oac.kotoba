@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2513
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitywebstudioisco2513.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2513")
+  (:iri-base "https://itonami.cloud/ns/community-web-studio-isco-2513#")
+
+  (class :community-web-studio-isco-2513/WebMultimediaAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:community-web-studio-isco-2513/DomainGovernedArtifact])
+    (:primary-key :community-web-studio-isco-2513/entityId)
+    (:required [:community-web-studio-isco-2513/entityId :community-web-studio-isco-2513/requestSummary :community-web-studio-isco-2513/confidenceScore :community-web-studio-isco-2513/recommendationText])
+    (:invariant "Every cited asset must be REGISTERED with a recorded license; material of unknown licensing is unusable at any confidence. The remedy is cle")
+    (:meaning "Hard invariant enforcement"))
+
+  (class :community-web-studio-isco-2513/WebMultimediaGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:community-web-studio-isco-2513/DomainGovernedArtifact])
+    (:primary-key :community-web-studio-isco-2513/entityId)
+    (:required [:community-web-studio-isco-2513/entityId :community-web-studio-isco-2513/decision :community-web-studio-isco-2513/invariantsChecked :community-web-studio-isco-2513/invariantsFailed :community-web-studio-isco-2513/humanApprovalRequired :community-web-studio-isco-2513/decidedAt])
+    (:invariant "Every internal link must target a page inside the same draft (a set-membership fact). Foreign or unregistered assets are equally held.")
+    (:meaning "Hard invariant enforcement"))
+
+  (class :community-web-studio-isco-2513/CitedAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:community-web-studio-isco-2513/DomainGovernedArtifact])
+    (:primary-key :community-web-studio-isco-2513/entityId)
+    (:required [:community-web-studio-isco-2513/entityId :community-web-studio-isco-2513/assetName :community-web-studio-isco-2513/licenseType :community-web-studio-isco-2513/licenseRegistered :community-web-studio-isco-2513/sourceUrl :community-web-studio-isco-2513/registeredAt])
+    (:invariant "The pipeline follows the sequence intake → advise → govern → decide → commit/hold with a human-approval interrupt at the decide node.")
+    (:meaning "Pipeline orchestration"))
+
+  (class :community-web-studio-isco-2513/WebDraft
+    (:extends [:kotoba/Resource])
+    (:implements [:community-web-studio-isco-2513/DomainGovernedArtifact])
+    (:primary-key :community-web-studio-isco-2513/entityId)
+    (:required [:community-web-studio-isco-2513/entityId :community-web-studio-isco-2513/draftTitle :community-web-studio-isco-2513/pageCount :community-web-studio-isco-2513/internalLinkCount :community-web-studio-isco-2513/brokenLinkCount :community-web-studio-isco-2513/status :community-web-studio-isco-2513/lastModified])
+    (:invariant "ISCO-08 2513 is Wave 0 (pure-cognitive, LLM-first) with no robotics gate, per ADR-2607121000.")
+    (:meaning "Occupation governance"))
+
+  (class :community-web-studio-isco-2513/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-web-studio-isco-2513/DomainGovernedArtifact])
+    (:primary-key :community-web-studio-isco-2513/entityId)
+    (:required [:community-web-studio-isco-2513/entityId :community-web-studio-isco-2513/eventType :community-web-studio-isco-2513/actorId :community-web-studio-isco-2513/payloadHash :community-web-studio-isco-2513/recordedAt])
+    (:invariant "Ledger entries are append-only and hash-chained; any mutation invalidates the chain and must be escalated.")
+    (:meaning "Audit trail integrity"))
+
+  (class :community-web-studio-isco-2513/Iscooccupation
+    (:extends [:kotoba/Resource])
+    (:implements [:community-web-studio-isco-2513/DomainGovernedArtifact])
+    (:primary-key :community-web-studio-isco-2513/entityId)
+    (:required [:community-web-studio-isco-2513/entityId :community-web-studio-isco-2513/iscoCode :community-web-studio-isco-2513/occupationName :community-web-studio-isco-2513/occupationNameJa :community-web-studio-isco-2513/wave :community-web-studio-isco-2513/roboticsGate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An ISCO-08 occupation reference record used to classify and govern the web-studio actor."))
+
+  (relation :community-web-studio-isco-2513/advisorRecommendsForDraft
+    (:from :community-web-studio-isco-2513/WebMultimediaAdvisor)
+    (:to :community-web-studio-isco-2513/WebDraft)
+    (:foreign-key :community-web-studio-isco-2513/entityId))
+
+  (relation :community-web-studio-isco-2513/governorDecidesOnDraft
+    (:from :community-web-studio-isco-2513/WebMultimediaGovernor)
+    (:to :community-web-studio-isco-2513/WebDraft)
+    (:foreign-key :community-web-studio-isco-2513/entityId))
+
+  (relation :community-web-studio-isco-2513/draftCitesAsset
+    (:from :community-web-studio-isco-2513/WebDraft)
+    (:to :community-web-studio-isco-2513/CitedAsset)
+    (:foreign-key :community-web-studio-isco-2513/entityId))
+
+  (relation :community-web-studio-isco-2513/governanceEventRecordedInLedger
+    (:from :community-web-studio-isco-2513/WebMultimediaGovernor)
+    (:to :community-web-studio-isco-2513/AuditLedgerEntry)
+    (:foreign-key :community-web-studio-isco-2513/entityId))
+
+  (relation :community-web-studio-isco-2513/occupationClassifiesGovernor
+    (:from :community-web-studio-isco-2513/Iscooccupation)
+    (:to :community-web-studio-isco-2513/WebMultimediaGovernor)
+    (:foreign-key :community-web-studio-isco-2513/entityId))
+
+  (action :community-web-studio-isco-2513/register-asset-license
+    (:target :community-web-studio-isco-2513/CitedAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a license for a cited asset, satisfying the license-provenance hard invariant. Without registration the asset is unusable at any confidence."))
+
+  (action :community-web-studio-isco-2513/validate-draft-links
+    (:target :community-web-studio-isco-2513/WebDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks that every internal link in the draft targets a page within the same draft set. Broken links trigger a hold."))
+
+  (action :community-web-studio-isco-2513/commit-draft
+    (:target :community-web-studio-isco-2513/WebDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a draft from held status to committed, requiring all hard invariants to pass and human approval if triggered."))
+
+  (action :community-web-studio-isco-2513/hold-draft
+    (:target :community-web-studio-isco-2513/WebDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Places a draft on hold pending invariant remediation. The remedy is clearing the issue, not approving harder."))
+
+  (action :community-web-studio-isco-2513/append-ledger-entry
+    (:target :community-web-studio-isco-2513/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable event record to the audit ledger for traceability of pipeline transitions."))
+
+)
