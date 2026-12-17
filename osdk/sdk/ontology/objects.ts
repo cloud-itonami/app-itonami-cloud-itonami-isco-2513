@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { CitedAsset } from './objects/CitedAsset.js';
-export { Iscooccupation } from './objects/Iscooccupation.js';
-export { WebDraft } from './objects/WebDraft.js';
-export { WebMultimediaAdvisor } from './objects/WebMultimediaAdvisor.js';
-export { WebMultimediaGovernor } from './objects/WebMultimediaGovernor.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2513ConceptNode } from './objects/Isco2513ConceptNode.js';
+export { Isco2513CrosswalkEdge } from './objects/Isco2513CrosswalkEdge.js';
+export { Isco2513Receipt } from './objects/Isco2513Receipt.js';
+export { Isco2513SchemeEntry } from './objects/Isco2513SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
