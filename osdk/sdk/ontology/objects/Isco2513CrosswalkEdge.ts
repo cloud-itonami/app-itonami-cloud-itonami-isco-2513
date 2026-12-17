@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WebDraft } from './WebDraft.js';
+import type { Isco2513ConceptNode } from './Isco2513ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CitedAsset {
+export namespace Isco2513CrosswalkEdge {
   export type PropertyKeys =
-    | 'assetName'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'licenseRegistered'
-    | 'licenseType'
-    | 'registeredAt'
-    | 'sourceUrl'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly citingDrafts: $SingleLinkAccessor<WebDraft>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2513ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace CitedAsset {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace CitedAsset {
     /**
      *   property status: active
      *
-     *   display name: 'LicenseRegistered'
+     *   display name: 'MappingRelation'
      */
-    readonly licenseRegistered: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly licenseType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace CitedAsset {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CitedAsset, CitedAsset.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2513CrosswalkEdge, Isco2513CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CitedAsset.Props = keyof CitedAsset.Props,
-  > = $Osdk.Instance<CitedAsset, OPTIONS, K>;
+    K extends keyof Isco2513CrosswalkEdge.Props = keyof Isco2513CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2513CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CitedAsset.Props = keyof CitedAsset.Props,
+    K extends keyof Isco2513CrosswalkEdge.Props = keyof Isco2513CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CitedAsset extends $ObjectTypeDefinition {
+export interface Isco2513CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CitedAsset';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2513CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CitedAsset.ObjectSet;
-    props: CitedAsset.Props;
-    linksType: CitedAsset.Links;
-    strictProps: CitedAsset.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CitedAsset';
-    description: 'An external or internal asset referenced in a web draft, requiring registered license provenance before use.';
-    displayName: 'Cited Asset';
+    objectSet: Isco2513CrosswalkEdge.ObjectSet;
+    props: Isco2513CrosswalkEdge.Props;
+    linksType: Isco2513CrosswalkEdge.Links;
+    strictProps: Isco2513CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2513CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2513 concepts to external registries.';
+    displayName: 'ISCO-2513 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface CitedAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      citingDrafts: $ObjectMetadata.Link<WebDraft, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2513ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetName'
+       *   display name: 'CanonicalTargetId'
        */
-      assetName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface CitedAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface CitedAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LicenseRegistered'
+       *   display name: 'MappingRelation'
        */
-      licenseRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseType'
+       *   display name: 'OntologyVerificationState'
        */
-      licenseType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'TargetConceptCode'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface CitedAsset extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CitedAsset';
+    rid: 'ri.Isco2513CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CitedAsset = {
+export const Isco2513CrosswalkEdge = {
   type: 'object',
-  apiName: 'CitedAsset',
+  apiName: 'Isco2513CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CitedAsset',
+    rid: 'ri.Isco2513CrosswalkEdge',
   },
-} satisfies CitedAsset & { internalDoNotUseMetadata: { rid: string } } as CitedAsset;
+} satisfies Isco2513CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2513CrosswalkEdge;

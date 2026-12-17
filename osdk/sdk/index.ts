@@ -1,22 +1,16 @@
-export {
-  appendLedgerEntry,
-  commitDraft,
-  holdDraft,
-  registerAssetLicense,
-  validateDraftLinks,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  CitedAsset,
-  Iscooccupation,
-  WebDraft,
-  WebMultimediaAdvisor,
-  WebMultimediaGovernor,
+  RepositoryAnchor,
+  Isco2513ConceptNode,
+  Isco2513CrosswalkEdge,
+  Isco2513Receipt,
+  Isco2513SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
